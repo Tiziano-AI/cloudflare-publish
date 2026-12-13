@@ -123,10 +123,12 @@ skill names the CLI version it was written for and offers that version's install
 CLI is missing or older; it never downgrades a newer CLI.
 
 If `tiziano-ai` is already registered, skip the `marketplace add` line below.
-**In Codex, upgrading the marketplace can reinstall other configured `tiziano-ai` plugins,
-even disabled ones.** Skip the upgrade if any must stay as they are. If you need a newer
-catalog or plugin version, follow the [marketplace update instructions](https://github.com/Tiziano-AI/plugins#update)
-for `cloudflare-publish@tiziano-ai`.
+**When the catalog changes, Codex can reinstall every configured `tiziano-ai` plugin at
+startup**, even disabled plugins and unchanged versions. Skipping a manual upgrade does not
+protect cached files. Keep work outside the plugin cache. Only run a manual Codex upgrade
+if you can allow all those reinstalls. For a newer catalog or plugin version, follow the
+[marketplace update instructions](https://github.com/Tiziano-AI/plugins#update) for
+`cloudflare-publish@tiziano-ai`.
 
 **Codex:**
 
