@@ -122,6 +122,12 @@ pins a release tag's commit and installs only its `plugin/` directory, which con
 skill names the CLI version it was written for and offers that version's install command when the
 CLI is missing or older; it never downgrades a newer CLI.
 
+If `tiziano-ai` is already registered, skip the `marketplace add` line below.
+**In Codex, upgrading the marketplace can reinstall other configured `tiziano-ai` plugins,
+even disabled ones.** Skip the upgrade if any must stay as they are. If you need a newer
+catalog or plugin version, follow the [marketplace update instructions](https://github.com/Tiziano-AI/plugins#update)
+for `cloudflare-publish@tiziano-ai`.
+
 **Codex:**
 
 ```bash
@@ -136,9 +142,6 @@ claude plugin marketplace add https://github.com/Tiziano-AI/plugins.git --scope 
 claude plugin install cloudflare-publish@tiziano-ai --scope user --json
 ```
 
-If `tiziano-ai` is already registered, refresh it instead of adding it again:
-`codex plugin marketplace upgrade tiziano-ai --json` or
-`claude plugin marketplace update tiziano-ai --json`, then install the plugin as above.
 Check the installed version and enablement with `codex plugin list --json` or
 `claude plugin list --json`. Start a new host session to load newly installed guidance; an existing
 session may retain its earlier skill catalog.
@@ -215,9 +218,9 @@ uv tool install git+https://github.com/Tiziano-AI/cloudflare-publish@v<new versi
 `uv tool install` replaces the installed CLI with the tag you name, newer or older; manager state
 lives outside the tool environment and stays. `uv tool upgrade cloudflare-publish` does not move to
 a new release: it re-resolves the tag already installed. Finish any interrupted change with the
-version that started it before upgrading. Update the plugin through the host. Neither action
-changes account identity or reconciles managed resources. Check `cloudflare-publish --version`
-and the host's selected plugin version independently.
+version that started it before upgrading. [Update the plugin](#optional-agent-plugin) through
+the host. Neither action changes account identity or reconciles managed resources. Check
+`cloudflare-publish --version` and the host's selected plugin version independently.
 
 Removing or disabling the plugin removes its guidance only. The separately installed CLI,
 cloudflared connector, native user service, DNS, tunnel, Access policies, tokens, private credentials, manager
